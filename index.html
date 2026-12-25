@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>WebSocket Demo</title>
+</head>
+
+<body>
+    <script>
+        // Match the security protocol and host of the current page.
+        const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
+
+        // Initiate a WebSocket connection to the server.
+        const ws = new WebSocket(`${protocol}://${window.location.host}`);
+
+        // Display messages received from the server in the browser console.
+        ws.onmessage = (event) => {
+            console.log(event.data);
+        };
+    </script>
+</body>
+
+</html>
